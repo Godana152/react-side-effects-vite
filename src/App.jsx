@@ -14,33 +14,38 @@ function App() {
   // - Set `loading` to false once the joke is loaded
   // - Handle any errors in the `.catch` block
 
-  const [joke,setJoke]= useState('');
-  const [loading,setLoading] = useState(true)
+  const [joke, setJoke] = useState('')
+  const [loading, setLoading] = useState(true)
 
-  function fetchJoke(){fetch('https://v2.jokeapi.dev/joke/Programming?type=single')
-    .then((r)=>{ if(!r.ok){
-      throw new Error("Sorry, failed to fetch a joke!")
-    }
-    return r.json()
-    })
-    .then((data)=>{setJoke(data.joke)
-      setLoading(false)
-    } 
-  )
-    .catch((err)=>console.error(err))
-
+  function fetchJoke() {
+    setLoading(true)
+    fetch('https://v2.jokeapi.dev/joke/Programming?type=single')
+      .then((response) => {
+        if (response.ok === false) {
+          throw new Error('Sorry, failed to fetch a joke!')
+        }
+        return response.json()
+      })
+      .then((data) => {
+        setJoke(data.joke)
+        setLoading(false)
+      })
+      .catch((error) => {
+        setLoading(false)
+        console.error(error)
+      })
   }
 
-  useEffect(fetchJoke,[])
+  useEffect(fetchJoke, [])
 
 
   return (
     <div className="app">
       <h1>Programming Jokes</h1>
       {/* Step 4: Pass the necessary props to JokeDisplay */}
-      <JokeDisplay  joke={joke} loading={loading} />
+      <JokeDisplay joke={joke} loading={loading} />
       {/* Step 5: Pass the function to FetchButton so it can fetch a new joke on click */}
-      <FetchButton  fetchJoke={fetchJoke} />
+      <FetchButton fetchJoke={fetchJoke} />
     </div>
   )
 }
